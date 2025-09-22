@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.head {
+    text-align: center;
+    position: relative; /* Add position relative to the header */
+}
+
+header {
+    width: 100%;
+    height: 80px; /* Adjust height as needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgb(0, 0, 0);
+    position: relative; /* Add position relative to the header */
+}
+
+.logo img {
+    position: absolute; /* Change to absolute positioning */
+    top: -30%; /*Adjust the top distance as needed */
+    left: 10px; /* Adjust the left distance as needed */
+    width: 20%; /* Set width to 20% of the container */
+    height: auto; /* Automatically adjust height while maintaining aspect ratio */
+    max-width: 150px; /* Set maximum width for larger screens */
+    z-index: 1; /* Ensure the logo appears above the video background */
+
+}
+
+h1 {
+    margin-left: 10px;
+    color: #ffffff;
+    letter-spacing: 10px;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Center the content vertically */
+}
+
+#video-background {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+}
+
+.search-bar {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    border-radius: 60px;
+    padding: 10px 20px;
+    margin-bottom: 20px; /* Add margin bottom to separate from the date fields and button */
+    backdrop-filter: blur(4px) saturate(180%);
+}
+
+.search-bar input {
+    background: transparent;
+    flex: 1;
+    border: 0;
+    outline: none;
+    padding: 20px;
+    font-size: 16px;
+    color: #cac7ff;
+}
+
+::placeholder {
+    color: #cac7ff;
+}
+
+.search-bar button img {
+    width: 25px;
+}
+
+.search-bar button {
+    border: 0;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    background: #58629b;
+    cursor: pointer;
+}
+
+.one,
+.two {
+    background: transparent;
+    flex: 1;
+    border: 0;
+    outline: none;
+    padding: 20px;
+    font-size: 16px;
+    color: #cac7ff;
+}
+
+.date-fields {
+    display: flex;
+    flex-wrap: wrap; /* Allow the date fields to wrap on smaller screens */
+    margin-bottom: 20px; /* Add margin bottom to separate from the button */
+}
+
+.date-fields input {
+    background: transparent;
+    flex: 1;
+    border: 0;
+    outline: none;
+    padding: 10px 20px; /* Adjust padding as needed */
+    font-size: 16px; /* Adjust font size as needed */
+    color: #cac7ff;
+}
+
+#get-news-button {
+    border: 0;
+    border-radius: 5px;
+    background: #58629b;
+    color: white;
+    padding: 12px 20px; /* Adjust padding as needed */
+    font-size: 16px; /* Adjust font size as needed */
+    cursor: pointer;
+}
+.redirect-button{
+    border: 0;
+    border-radius: 5px;
+    background: #58629b;
+    color: white;
+    padding: 12px 20px; /* Adjust padding as needed */
+    font-size: 12px; /* Adjust font size as needed */
+    cursor: pointer;
+}
+
+/* Target the calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Invert the color of the icon */
+}
+
+#get-latest-news-button {
+    position: absolute;
+    top: 225px; /* Adjust top distance as needed */
+    left: 50px; /* Adjust left distance as needed */
+    border: 0;
+    background: #58629b;
+    color: white;
+    padding: 12px 20px; /* Adjust padding as needed */
+    font-size: 16px; /* Adjust font size as needed */
+    cursor: pointer;
+    z-index: 1; /* Ensure button appears above the video background */
+}
+
+/* Media queries for responsiveness */
+@media screen and (max-width: 768px) {
+    header {
+        height: 130px; /* Adjust height as needed for smaller screens */
+    }
+
+    h1 {
+        font-size: 24px; /* Adjust font size as needed for smaller screens */
+        letter-spacing: 20px; /* Adjust letter spacing as needed for smaller screens */
+    }
+
+    .search-bar {
+        padding: 8px 16px; /* Adjust padding as needed for smaller screens */
+    }
+
+    .search-bar input,
+    .one,
+    .two {
+        padding: 12px 16px; /* Adjust padding as needed for smaller screens */
+    }
+
+    .date-fields input {
+        padding: 8px 16px; /* Adjust padding as needed for smaller screens */
+    }
+
+    .get-news-button,
+    #get-latest-news-button {
+        padding: 10px 16px; /* Adjust padding as needed for smaller screens */
+    }
+}
+footer {
+    width: 100%;
+    height: 80px; /* Adjust height to fit content */
+    background-color: rgb(0, 0, 0);
+    position: fixed;
+    /* display: flex; */
+    bottom: 0;
+}
+
+footer h2,
+footer p {
+    color: rgb(255, 255, 255);
+    font-size: 1.5em; /* Adjust font size */
+    text-align: center;
+}

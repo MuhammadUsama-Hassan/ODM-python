@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News</title>
+    <link rel="stylesheet" href="/static/style3.css">
+    <style>
+        /* Set list color to white */
+        .news-container ol {
+            color: white;
+            list-style-type: none; /* Remove default numbering */
+            counter-reset: item; /* Reset the counter for numbering */
+            padding-left: 0; /* Remove default padding */
+        }
+        
+        /* Style for each news article */
+        .article {
+            color: black; /* Set text color to white */
+        }
+        
+        .article a {
+            color: rgb(6, 21, 240); /* Set link color to white */
+            text-decoration: none; /* Remove underline from link */
+        }
+        
+        h1 {
+            color:black;
+        }
+
+        /* Style for numbering each news article */
+        .article::before {
+            content: counter(item) ". "; /* Add counter before each article */
+            counter-increment: item; /* Increment the counter */
+            font-weight: bold; /* Make the numbering bold */
+            margin-right: 5px; /* Add some space between number and text */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="/static/img/LOGO2.png" class="logo">
+        <h2>ONLINE DATA MINER</h2>
+    </header>
+    <div class = "background-image"></div>
+    <h1>News Articles</h1>
+
+    <div class="news-container">
+        <ol> <!-- Start ordered list -->
+            {% for article in articles %}
+                <li> <!-- Start list item -->
+                    <div class="article">
+                        <h2>{{ article.title }}</h2>
+                        <!-- Make the description clickable -->
+                        <!-- <p><a href="{{ article.url }}" target="_blank">{{ article.description }}</a></p>
+                        <p>Author: {{ article.author }}</p> -->
+                        <!-- <p>Source: {{ article.source.name }}</p> -->
+                        <!-- Simplified anchor tag -->
+                        <a href="{{ article.url }}" target="_blank">Read more</a>
+                    </div>
+                </li> <!-- End list item -->
+            {% endfor %}
+        </ol> <!-- End ordered list -->
+    </div>
+    <footer>
+        <h2>ONLINE DATA MINER</h2>
+        <p>All Rights Reserved</p>
+    </footer>
+
+    <!-- Button to trigger fetching news
+    <div class="container">
+        <input type="date" placeholder="from" class="one">
+        <input type="date" placeholder="to" class="two">
+        <button id="get-news-button">Get News</button>
+    </div> -->
+
+    <!-- JavaScript code to handle button click -->
+    <script>
+        $(document).ready(function() {
+            $('#get-news-button').click(function() {
+                var from_date = $('.one').val();
+                var to_date = $('.two').val();
+                var search_query = $('input[name="q"]').val(); // Fetch value from search input field
+
+                // Construct URL with query parameters
+                var url = '/news?query=' + search_query + '&from=' + from_date + '&to=' + to_date;
+
+                // Open news URL in a new tab
+                window.open(url, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

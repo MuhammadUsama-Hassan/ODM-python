@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODM</title>
+    <link rel="stylesheet" href="static/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- Include jQuery -->
+</head>
+<body>
+    <video autoplay muted loop id="video-background">
+        <source src="/static/img/video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="head">
+        <header>
+            <div class="logo">
+                <img src="static/img/LOGO2.png" alt="Logo">
+            </div>
+            <h1>ONLINE   DATA    MINER</h1>
+
+            <form action="/fetch_emails" method="GET">
+            <button id="get-latest-news-button">Get Latest News</button>
+            </form>
+        </header>
+    </div>
+    <div class="container">
+        <form action="https://www.google.com/search" method="get" class="search-bar">
+            <input type="text" placeholder="Search anything" name="q">
+            <button type="submit"><img src="static/img/search.png"></button>
+        </form>
+        <div class="date-fields">
+            <input type="date" placeholder="form" class="one">
+            <input type="date" placeholder="form" class="two">
+        </div>
+        <button id="get-news-button">Get News</button> <br>
+        <button class="redirect-button" onclick="redirectToGoogle()">ADD YOUR KEYWORDS</button> <!-- Button to trigger fetching news -->
+    </div>
+
+    <div id="news-container"></div> 
+    <footer>
+        <h2>ONLINE DATA MINER</h2>
+        <p>All Rights Reserved</p>
+    </footer>
+    <script>
+        function redirectToGoogle() {
+    
+    window.location.href = 'https://www.google.com.pk/alerts';
+    
+  }
+    $(document).ready(function() {
+    $('#get-news-button').click(function() {
+        var from_date = $('.one').val();
+        var to_date = $('.two').val();
+        var search_query = $('input[name="q"]').val(); // Fetch value from search input field
+
+        $.ajax({
+            url: '/news',
+            method: 'GET',
+            data: {
+                query: search_query,
+                from: from_date,
+                to: to_date
+            },
+            success: function(response) {
+                $('#news-container').html(response); // Display news articles
+            },
+            error: function(error) {
+                console.log(error); // Log any errors
+            }
+        });
+    });
+
+    // Add click event for fetching emails
+    $('#fetch-emails-button').click(function() {
+        $.ajax({
+            url: '/fetch_emails',
+            method: 'GET',
+            success: function(response) {
+                // Redirect to latest_news.html after successfully fetching emails
+                window.location.href = '/latest_news.html';
+            },
+            error: function(error) {
+                console.log(error); // Log any errors
+            }
+        });
+    });
+});
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    width: 100%;
+    height: 80px; /* Adjust height as needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    top: 0;
+    z-index: 999;
+    background-color: rgb(0, 0, 0);
+    position: fixed; /* Add position relative to the header */
+}
+
+
+img.logo {
+    position: absolute; /* Change to absolute positioning */
+    top: -30%; /*Adjust the top distance as needed */
+    left: 10px; /* Adjust the left distance as needed */
+    width: 20%; /* Set width to 20% of the container */
+    height: auto; /* Automatically adjust height while maintaining aspect ratio */
+    max-width: 150px; /* Set maximum width for larger screens */
+    z-index: 1; /* Ensure the logo appears above the video background */
+}
+
+header h2 {
+    margin-left: 10px;
+    color: #fff6f6;
+    letter-spacing: 10px;
+}
+
+footer {
+    width: 100%;
+    height: 80px; /* Adjust height to fit content */
+    background-color: rgb(0, 0, 0);
+    position: fixed;
+    /* color: #000; */
+    /* display: flex; */
+    bottom: 0;
+    z-index: 999;
+    padding: 10px 10px;
+  
+}
+
+footer h2,
+footer p {
+    color: rgb(241, 241, 241);
+    font-size: 1.5em; /* Adjust font size */
+    text-align: center;
+}
+
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("/static/img/3326663.jpg");
+    background-size: cover; /* Use cover to ensure the image covers the entire container */
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.news-container {
+    position: relative;
+    margin-top: 14px;
+    margin-bottom: 28px;
+    z-index: 1;
+    padding: 5%; /* Add padding for better readability */
+}
+
+/* Media queries for responsiveness */
+@media screen and (max-width: 768px) {
+    img.logo {
+        width: 30%; /* Adjust logo width for smaller screens */
+    }
+    .news-container {
+      
+        margin-top: 60px;
+
+        
+    }
+
+    header h2 {
+        font-size: 1.2em; /* Adjust font size for smaller screens */
+        padding-right: 10%; /* Adjust padding for smaller screens */
+    }
+
+    footer h2,
+    footer p {
+        font-size: 1em; /* Adjust font size for smaller screens */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    img.logo {
+        width: 50%; /* Adjust logo width for even smaller screens */
+    }
+
+    .news-container {
+      
+        margin-top: 70px;
+
+        
+    }
+
+    header h2 {
+        font-size: 1em; /* Adjust font size for even smaller screens */
+        padding-right: 20%; /* Adjust padding for even smaller screens */
+    }
+
+    footer h2,
+    footer p {
+        font-size: 0.8em; /* Adjust font size for even smaller screens */
+    }
+}
+.read-more {
+    color: blue; /* Set text color to blue */
+    text-decoration: underline; /* Add underline */
+    font-size: 16px; /* Set font size */
+    cursor: pointer; /* Change cursor to pointer on hover */
+}
+.head1{
+    margin-top: 80px;
+}
